@@ -182,7 +182,7 @@ subdir('protocols')
 
 # --- Include directories ---
 
-wm_inc = include_directories('include', 'src')
+wm_inc = include_directories('src')
 
 # --- Collect sources ---
 
@@ -443,7 +443,9 @@ install_man(
 
 # --- Tests ---
 
-subdir('tests')
+if get_option('tests')
+  subdir('tests')
+endif
 
 # --- Linting targets ---
 
